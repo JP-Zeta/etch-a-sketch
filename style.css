@@ -1,0 +1,20 @@
+body {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    padding: 2rem;
+    /*min-height: 100vh;*/
+}
+
+#container {
+    width: 960px;
+    height: 960px;
+}
+
+#boton {
+    color: red;
+    border: 2px dotted green;
+    border-radius: 10px;
+    padding: 1rem 2rem;
+    margin-bottom: 2rem;
+}
