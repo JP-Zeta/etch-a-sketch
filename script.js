@@ -33,7 +33,7 @@ btn.addEventListener("click", function () {
 
     contenedor.innerHTML = "";
     
-    n = 960 / nTamanio;//el tamaño de cada cuadrito.
+    const n = 960 / nTamanio;//el tamaño de cada cuadrito.
 
     for (let i = 0; i < nTamanio; i++) {
         for (let j = 0; j < nTamanio; j++) {
@@ -44,21 +44,30 @@ btn.addEventListener("click", function () {
             cuadro.style.boxSizing = "border-box";
             cuadro.classList.add("cuadrito");
 
-            
+            cuadro.style.opacity = '0';
+            cuadro.setAttribute('data-opacidad', '0');
 
             contenedor.appendChild(cuadro);
+
+
             cuadro.addEventListener("mouseover", (e) => {
-                e.target.style.backgroundColor = obtenerColorAleatorio();
+                const elemento = e.target;
+
+                console.log(e.target);
+
+                let opacidadActual = parseFloat(elemento.getAttribute('data-opacidad'));
+
+                if (opacidadActual < 1) {
+                    opacidadActual += 0.1;
+                }
+
+                elemento.style.opacity = opacidadActual.toString();
+                elemento.setAttribute('data-opacidad', opacidadActual.toString());
+
+                elemento.style.backgroundColor = obtenerColorAleatorio();
             });
-            
-            cuadro.addEventListener("mouseout", (e) => {
-                e.target.style.backgroundColor = "";
-            })
         }
     }
-
-
-    
 });
 
 function obtenerColorAleatorio() {
